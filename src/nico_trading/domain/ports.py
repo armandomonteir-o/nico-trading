@@ -35,6 +35,22 @@ class MarketDataPort(Protocol):
     ) -> Sequence[Candle]: ...
 
 
+class CandleRepositoryPort(Protocol):
+    """Persistência local idempotente de candles OHLCV (ADR-0004)."""
+
+    def save_candles(self, candles: Sequence[Candle]) -> int: ...
+
+    def load_candles(
+        self,
+        symbol: str,
+        timeframe: str,
+        start: datetime | None = None,
+        end: datetime | None = None,
+    ) -> tuple[Candle, ...]: ...
+
+    def latest_timestamp(self, symbol: str, timeframe: str) -> datetime | None: ...
+
+
 class BrokerPort(Protocol):
     """Camada intercambiável de execução (Paper, Testnet ou Live)."""
 
