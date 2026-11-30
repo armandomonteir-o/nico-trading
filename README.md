@@ -4,6 +4,7 @@
 
 **Motor quantitativo de trading algorítmico e backtesting em Python com Arquitetura Hexagonal, contabilidade em `Decimal`, ledger imutável e políticas de risco plugáveis.**
 
+[![CI](https://github.com/armandomonteir-o/nico-trading/actions/workflows/ci.yml/badge.svg)](https://github.com/armandomonteir-o/nico-trading/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Type Checking: mypy strict](https://img.shields.io/badge/mypy-strict-blue?style=flat-square)
 ![Linter: Ruff](https://img.shields.io/badge/lint-ruff-D7FF64?style=flat-square)
@@ -77,7 +78,7 @@ Cada escolha técnica registra contexto, alternativas descartadas e trade-offs e
 ## Quickstart
 
 ```bash
-git clone https://github.com/<seu-usuario>/nico-trading.git
+git clone https://github.com/armandomonteir-o/nico-trading.git
 cd nico-trading
 
 # Cria o ambiente virtual (.venv) e instala dependências de desenvolvimento
