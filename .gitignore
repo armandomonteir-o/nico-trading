@@ -1,0 +1,34 @@
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Segredos e estado local (nunca versionar)
+.env
+.env.*
+!.env.example
+STOP
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+reports/*.html
+reports/*.png
+logs/
+
+# Editores / OS
+.vscode/
+.idea/
+.DS_Store
