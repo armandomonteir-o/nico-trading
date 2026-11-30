@@ -16,11 +16,12 @@ flowchart TB
         API["FastAPI (Etapa 2)"]
     end
 
-    subgraph App["Aplicação"]
+    subgraph App["Aplicação (Command Pattern)"]
+        CMD["Commands (Collect / Select / Backtest)"]
         ENG["TradingEngine (Event-Driven)"]
     end
 
-    subgraph Dom["Domínio Puro (Zero I/O)"]
+    subgraph Dom["Microkernel Core — Domínio Puro (Zero I/O)"]
         MOD["Models (Pydantic + Decimal)"]
         PRT["Ports (Protocols)"]
         STR["StrategyPort"]
@@ -29,26 +30,33 @@ flowchart TB
         LDG["InMemoryLedger (Append-Only)"]
     end
 
-    subgraph Out["Adaptadores de Saída"]
-        CCXT["CCXT MarketData"]
+    subgraph Out["Plug-ins e Adaptadores de Saída"]
+        FBK["FallbackMarketDataAdapter (trava em LIVE)"]
+        ALP["Plug-in 1: Alpaca (Ações EUA 1d)"]
+        YAH["Plug-in Lab: YahooLab (sem API key)"]
+        CCXT["Plug-in 2: CCXT (Cripto 4h/1d)"]
         BRK["PaperBroker / TestnetBroker"]
-        SQL["SQLite Ledger"]
+        SQL["SQLite Cache & Ledger (TEXT)"]
         CLK["SystemClock / FakeClock"]
         PLT["Relatório HTML (Plotly)"]
     end
 
-    CLI --> ENG
-    CRON --> ENG
-    API --> ENG
+    CLI --> CMD
+    CRON --> CMD
+    API --> CMD
+    CMD --> ENG
 
     ENG --> STR
     ENG --> RSK
     ENG --> GRD
     ENG --> LDG
 
-    ENG --> CCXT
+    CMD --> FBK
+    FBK --> ALP
+    FBK --> YAH
+    CMD --> CCXT
     ENG --> BRK
-    ENG --> SQL
+    CMD --> SQL
     ENG --> CLK
     SQL --> PLT
 ```
