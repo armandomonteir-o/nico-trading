@@ -11,7 +11,7 @@
 ![Tests: Pytest](https://img.shields.io/badge/tests-pytest%2090%25%20cov-0A9EDC?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-[Arquitetura](docs/ARCHITECTURE.md) · [ADRs](docs/ADR/README.md) · [Roadmap](docs/ROADMAP.md) · [Runbook](docs/RUNBOOK.md) · [Segurança](SECURITY.md)
+[Arquitetura](docs/ARCHITECTURE.md) · [ADRs](docs/ADR/README.md) · [Specs](docs/specs/README.md) · [Roadmap](docs/ROADMAP.md) · [Runbook](docs/RUNBOOK.md) · [Segurança](SECURITY.md)
 
 </div>
 
